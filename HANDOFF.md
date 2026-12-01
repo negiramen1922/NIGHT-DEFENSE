@@ -621,3 +621,10 @@
 - 試作：ボス撃破で残りは逃げる（e.rout・e.gone、bossDown で S.qi を最後へ）。戦闘報告のアイコン（SIC・sic）と素材の内訳（waveStart に smat など）。エンチャントの紫の波（glint）。詳細の改造・エンチャントのアイコン（IC_MOD・IC_ENC）と研究前のグレー表示。一括メニュー（#bBulk・bulkItems・bulkMenu。試作では一括の各ボタンは隠す）。演出の色を DONE_C（黄）に。タイムラプスの動画保存（tlRecord・MediaRecorder）と画面左上の街の名前・日付。
 - 試作：襲撃のリプレイ（RPL＝記録・RPV＝再生。update の頭で rplRec が0.2秒ごとに魔物・部隊・施設の体力・弾・演出を記録。rplOpen で S を差し替えて再生、rplClose で戻す。#rpHud。セーブには入れない）。演出の形 fxShape（建った＝緑の輪 DONE_C、強化＝黄色のひし形 UPG_C、改造＝水色の二重の輪 MODC）。読み込みで消えた研究を研究中から外す。nEnchClear を襲撃の終わりにも。
 - 試作：王都からの依頼（S.orders・ORD_M・SEND_K・ordFill・ordTick・ordMorning・ordSendDo・ordRefuse・ordersHTML・showOrders・#bOrd）。街と守りは段階の目標で1回きり（done[k] に段の番号）。送るは生産量×2.5日ぶん以上・期限5日・1件ずつ・送ったら2日あけて次。夜襲の回数 S.raidN（proto/siege.js）、ボス討伐 S.bossK。HQ_GOLD は12に戻した。
+
+## 放置版（別ゲーム・試作）`idle/`（2026-12-01）
+- 左に城、右から魔物が来る横画面の放置型。`idle/index.html` 1枚と、絵 `idle/spr.js`（試作版の `NDSPR` から `tools/idle_spr.py` で抜き出す。試作版の絵が変わったら回し直す）。セーブは `localStorage` の `nd_idle_v1`（本編とは別）。
+- 強化9つ（`UP`）：矢の威力・弓兵の数（最大8）・撃つ速さ・城の耐久（10ごとに城の絵が大きくなる）・兵士の数（最大4）・兵士の強さ・魔術師（火の玉で群れを焼く）・篝火（夜の明かり）・街（閉じているあいだも金貨）。
+- 波：5の倍数は夜（明かりの中の魔物しか狙えない・金貨2倍）、10の倍数はボス（ゴブリンキング）。城が落ちたら3つ前の波から。魔物は波が進むと種類が増える（`EN[].from`）。
+- 留守のあいだ：最大8時間、街の金貨＋ふだんの稼ぎの半分（`showAway`）。速さ ×1・×2・×3。
+- 本編（`index.html`・`proto/`）には何も足していない。
